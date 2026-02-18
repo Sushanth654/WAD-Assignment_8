@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Country</title>
+</head>
+<body>
+    <h1 style="color: #397a72; font-style: italic; font-size: 40px;">Enter Country</h1>
+    <form>
+        <select id="countryselect" onclick="state()">
+            <option value="">Select Country</option>
+            <option value="India">India</option>
+            <option value="USA">USA</option>
+            <option value="UK">UK</option>
+            <option value="Japan">Japan</option>
+        </select>
+    </form>
+    <p id="capital" style="color: blue; text-decoration: underline; font-weight: bold; font-size: 20px;"></p>
+</body>
+<script>
+    function state(){
+        var country = document.getElementById("countryselect").value;
+        var capital = "";
+        if(country == "India"){
+            capital = "New Delhi";
+        }
+        else if(country == "USA"){
+            capital = "Washington D.C.";
+        }
+        else if(country == "UK"){
+            capital = "London";
+        }
+        else if(country == "Japan"){
+            capital = "Tokyo";
+        }
+        document.getElementById("capital").innerHTML = capital;
+    }
+</script>
+</html>

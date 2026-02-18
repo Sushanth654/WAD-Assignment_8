@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number to Words</title>
+</head>
+<body>
+    <h1>Number to Words</h1>
+    <input type="text" id="Inputnumber" placeholder="Enter a Number (0-999)"/>
+    <button onclick="convertToWords()">Convert to Words</button>
+    <p id="result" style="color: green; font-weight: bold;"></p>
+</body>
+<script>
+    function convertToWords(){
+        var number = document.getElementById("Inputnumber").value;
+        var words = "";
+        if(number == "" || isNaN(number) || number <0 || number > 999){
+            words = "Invalid Input - Please enter a number between 0 and 999.";
+        }
+        else{
+            var units = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine"];
+            var teens = ["Ten", "Eleven", "Twelve", "Thirteen", "Fourteen", "Fifteen", "Sixteen", "Seventeen", "Eighteen", "Nineteen"];
+            var tens = ["", "", "Twenty", "Thirty", "Forty", "Fifty", "Sixty", "Seventy", "Eighty", "Ninety"];
+            var hundreds = Math.floor(number / 100);
+            var remainder = number % 100;
+            if(hundreds > 0){
+                words += units[hundreds] + " Hundred ";
+            }
+            if(remainder >= 10 && remainder < 20){
+                words += teens[remainder - 10];
+            }
+            else{
+                var tensPlace = Math.floor(remainder / 10);
+                var unitsPlace = remainder % 10;
+                if(tensPlace > 0){
+                    words += tens[tensPlace] + " ";
+                }
+                if(unitsPlace > 0){
+                    words += units[unitsPlace];
+                }
+            }
+             if(words == ""){
+                words = "Zero";
+             }
+        }
+        document.getElementById("result").innerHTML = words;
+    }
+</script>
+</html>
